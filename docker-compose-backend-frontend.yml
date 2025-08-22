@@ -1,0 +1,70 @@
+version: "3.9"
+
+services:
+  backend-service:
+    image: ${BACKEND_IMAGE_NAME}:${BACKEND_IMAGE_TAG}
+    environment:
+      PROFILE: docker
+      DB_USER: ${DB_USER}
+      DB_PASSWORD: ${DB_PASSWORD}
+      DB_NAME: ${DB_NAME}
+      DB_HOST: ${DB_HOST}
+      DB_PORT: ${DB_PORT}
+      JWT_SECRET: ${JWT_SECRET}
+      TELEGRAM_BOT_TOKEN: ${TELEGRAM_BOT_TOKEN}
+      TL_WEBHOOK_URL: ${TL_WEBHOOK_URL}
+      SLACK_BOT_TOKEN: ${SLACK_BOT_TOKEN}
+      REDIS_HOST: ${REDIS_HOST}
+      REDIS_PORT: ${REDIS_PORT}
+      LEAD_AL_URL: ${LEAD_AL_URL}
+      EXTERNAL_DOMAIN_URL: ${EXTERNAL_DOMAIN_URL}
+      EXTERNAL_GATEWAY_HEADER_VALUE: ${EXTERNAL_GATEWAY_HEADER_VALUE}
+      CHATWOOT_HMAC_SECRET: ${CHATWOOT_HMAC_SECRET}
+      BIS_HOST: ${BIS_HOST}
+    container_name: backend-service
+    ports:
+      - "8080:8080"
+    networks:
+      - aff-network
+    deploy:
+      resources:
+        limits:
+          cpus: "1"
+          memory: 1000M
+
+  front-aff:
+    image: ${FRONT_IMAGE_NAME}:${FRONT_IMAGE_TAG}
+    depends_on:
+      - backend-service
+    container_name: front-aff
+    ports:
+      - "8181:80"
+    deploy:
+      resources:
+        limits:
+          cpus: "0.5"
+          memory: 500M
+    networks:
+      - aff-network
+  gateway-aff:
+    image: nginx:1.27.0-alpine
+    container_name: gateway-aff
+    environment:
+      - NGINX_SERVER_NAME=${NGINX_SERVER_NAME:-_}
+    volumes:
+      - ./gateway-nginx-self-hosted.conf.template:/etc/nginx/templates/default.conf.template:ro
+    ports:
+      - "80:80"
+    depends_on:
+      - backend-service
+      - front-aff
+    deploy:
+      resources:
+        limits:
+          cpus: "0.5"
+          memory: 500M
+    networks:
+      - aff-network
+
+networks:
+  aff-network:
