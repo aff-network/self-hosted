@@ -28,21 +28,11 @@ services:
       - "8080:8080"
     networks:
       - aff-network
-    deploy:
-      resources:
-        limits:
-          cpus: "1"
-          memory: 1000M
 
   redis:
     image: redis:7.2.5-alpine
     container_name: redis
     command: ["redis-server", "--port", "${REDIS_PORT}"]
-    deploy:
-      resources:
-        limits:
-          cpus: "0.5"
-          memory: 500M
     networks:
       - aff-network
 
@@ -53,11 +43,6 @@ services:
     container_name: front-aff
     ports:
       - "8181:80"
-    deploy:
-      resources:
-        limits:
-          cpus: "0.5"
-          memory: 500M
     networks:
       - aff-network
 
@@ -71,11 +56,6 @@ services:
     depends_on:
       - backend-service
       - front-aff
-    deploy:
-      resources:
-        limits:
-          cpus: "0.5"
-          memory: 500M
     networks:
       - aff-network
 

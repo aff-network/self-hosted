@@ -24,8 +24,3 @@ services:
     container_name: backend-service
     ports:
       - "8080:8080"
-    deploy:
-      resources:
-        limits:
-          cpus: "1"
-          memory: 1000M
