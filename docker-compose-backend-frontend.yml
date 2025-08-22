@@ -42,7 +42,7 @@ services:
     environment:
       - NGINX_SERVER_NAME=${NGINX_SERVER_NAME:-_}
     volumes:
-      - ./gateway-nginx-self-hosted.conf.template:/etc/nginx/templates/default.conf.template:ro
+      - ./gateway-nginx.conf:/etc/nginx/nginx.conf:ro
     ports:
       - "80:80"
     depends_on:
