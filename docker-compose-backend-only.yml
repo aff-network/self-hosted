@@ -2,7 +2,7 @@ version: "3.9"
 
 services:
   backend-service:
-    image: ${BACKEND_IMAGE_NAME}:${BACKEND_IMAGE_TAG}
+    image: ${ATTIFACTORY}${BACKEND_IMAGE}
     environment:
       PROFILE: docker
       DB_USER: ${DB_USER}

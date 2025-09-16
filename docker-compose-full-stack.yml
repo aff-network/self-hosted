@@ -16,7 +16,7 @@ services:
       - aff-network
 
   backend-service:
-    image: ${BACKEND_IMAGE_NAME}:${BACKEND_IMAGE_TAG}
+    image: ${ATTIFACTORY}${BACKEND_IMAGE}
     environment:
       PROFILE: docker
       DB_USER: ${DB_USER}
@@ -52,7 +52,7 @@ services:
       - aff-network
 
   front-aff:
-    image: ${FRONT_IMAGE_NAME}:${FRONT_IMAGE_TAG}
+    image: ${ATTIFACTORY}${FRONT_IMAGE}
     depends_on:
       - backend-service
     container_name: front-aff
